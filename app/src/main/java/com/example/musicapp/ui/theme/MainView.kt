@@ -3,6 +3,7 @@ package com.example.musicapp.ui.theme
 import ads_mobile_sdk.h5
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -34,10 +35,14 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavController
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.musicapp.MainViewModel
 import com.example.musicapp.Screen
+import com.example.musicapp.accountDialog
 import com.example.musicapp.screensInDrawer
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -65,6 +70,10 @@ fun mainView(){
         viewmodel.currentScreen.value
     }
 
+    val dialogopen = remember {
+        mutableStateOf(false)
+    }
+
     val title = remember {
         //change that to current screen title
         mutableStateOf(currentScreen.title)
@@ -73,7 +82,7 @@ fun mainView(){
 
     Scaffold(
         topBar = {
-            TopAppBar(title = { Text("home") },
+            TopAppBar(title = { Text(title.value) },
                 navigationIcon =  { IconButton(onClick = {
                     scope.launch {
                         scaffoldState.drawerState.open()
@@ -96,6 +105,7 @@ fun mainView(){
                         }
                         if(item.route == "add_acc"){
                             //open diaglog
+                            dialogopen.value =true
                         }
                         else{
                             controller.navigate(item.droute)
@@ -110,8 +120,9 @@ fun mainView(){
 
     ) {
 
-
-        Text("text", modifier = Modifier.padding(it))
+        navigation(navController = controller, viewmodel, it)
+//        Text("text", modifier = Modifier.padding(it))
+        accountDialog(dialogopen = dialogopen)
     }
 }
 
@@ -135,4 +146,19 @@ fun drawerItem(selected: Boolean,
 
     }
 
+}
+
+
+@Composable
+fun navigation(navController: NavController, viewModel: MainViewModel, pd: PaddingValues){
+    NavHost(navController as NavHostController,
+        startDestination =  Screen.DrawerScreen.AddAccount.route, modifier = Modifier.padding(pd)){
+        composable(Screen.DrawerScreen.Account.route){
+            Accountview()
+        }
+
+        composable(Screen.DrawerScreen.Subscription.route){
+
+        }
+    }
 }
