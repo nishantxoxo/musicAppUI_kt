@@ -70,6 +70,9 @@ fun mainView(){
         viewmodel.currentScreen.value
     }
 
+
+
+
     val dialogopen = remember {
         mutableStateOf(false)
     }
@@ -79,8 +82,13 @@ fun mainView(){
         mutableStateOf(currentScreen.title)
     }
 
+    val bottombar: @Composable () -> Unit = {
+        if(currentScreen is Screen.DrawerScreen || currentScreen == Screen){
 
+        }
+    }
     Scaffold(
+        bottomBar = ,
         topBar = {
             TopAppBar(title = { Text(title.value) },
                 navigationIcon =  { IconButton(onClick = {
