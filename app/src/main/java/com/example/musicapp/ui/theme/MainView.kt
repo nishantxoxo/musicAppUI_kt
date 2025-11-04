@@ -7,8 +7,11 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.BottomNavigation
+import androidx.compose.material.BottomNavigationItem
 import androidx.compose.material.Scaffold
 import androidx.compose.material.ScaffoldState
 import androidx.compose.material.icons.Icons
@@ -43,6 +46,7 @@ import androidx.navigation.compose.rememberNavController
 import com.example.musicapp.MainViewModel
 import com.example.musicapp.Screen
 import com.example.musicapp.accountDialog
+import com.example.musicapp.screensInBottom
 import com.example.musicapp.screensInDrawer
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -83,12 +87,23 @@ fun mainView(){
     }
 
     val bottombar: @Composable () -> Unit = {
-        if(currentScreen is Screen.DrawerScreen || currentScreen == Screen){
-
+        if(currentScreen is Screen.DrawerScreen || currentScreen == Screen.bottomScreen.Home){
+            BottomNavigation(Modifier.wrapContentSize()) {
+                screensInBottom.forEach{
+                    item ->
+                    BottomNavigationItem(selected = currentRoute == item.broute,
+                        label = { Text(text = item.btitle) },
+                        selectedContentColor = Color.White,
+                        unselectedContentColor = Color.Blue ,
+                        onClick = { controller.navigate(item.broute) },
+                        icon = { Icon(contentDescription = item.btitle,
+                            painter =  painterResource(id = item.icon)) })
+                }
+            }
         }
     }
     Scaffold(
-        bottomBar = ,
+        bottomBar = bottombar,
         topBar = {
             TopAppBar(title = { Text(title.value) },
                 navigationIcon =  { IconButton(onClick = {
